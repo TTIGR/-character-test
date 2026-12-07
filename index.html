@@ -4,115 +4,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>나에게 어울리는 캐릭터 찾기!</title>
+<title>Blue Archive - 학생 추천 테스트</title>
+
 <style>
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg,#e8eaff,#ffe5f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 12px;
+  background: linear-gradient(135deg,#dceeff,#f4e9ff,#ffeafa);
   font-family: Arial, sans-serif;
-  color: #444;
+  color: #34445c;
 }
+
 .card {
-  background: white;
-  width: 85%;
-  max-width: 400px;
+  background: rgba(255,255,255,.96);
+  width: 100%;
+  max-width: 470px;
   padding: 30px 24px;
-  border-radius: 22px;
-  box-shadow: 0 10px 35px #0002;
+  border-radius: 24px;
+  box-shadow: 0 12px 40px #536c9b30;
   text-align: center;
 }
+
+.logo {
+  color: #5799dc;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.subtitle {
+  color: #8795aa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #e8edf5;
+  margin: 22px 0;
+}
+
+h3 { font-size: 17px; }
+
 .colors {
   display: grid;
   grid-template-columns: repeat(3,1fr);
-  gap: 15px;
-  margin: 25px 0;
+  gap: 12px;
+  margin: 22px 0;
 }
+
 .color {
+  background: #f7f9fc;
   border: 2px solid transparent;
-  border-radius: 12px;
+  border-radius: 13px;
   padding: 12px 5px;
   cursor: pointer;
-  background: #f8f8f8;
+  color: #536178;
+  transition: .15s;
+  font-size: 14px;
 }
+
+.color:hover {
+  background: #edf4ff;
+  transform: translateY(-2px);
+}
+
 .color.selected {
-  border-color: #777;
-  background: #eeeaff;
+  border-color: #5799dc;
+  background: #eaf4ff;
 }
+
 .circle {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  margin: auto auto 8px;
+  margin: 0 auto 8px;
+  box-shadow: inset 0 1px 3px #0002;
 }
+
+.result {
+  display: none;
+  background: #edf6ff;
+  border-radius: 15px;
+  padding: 17px;
+  margin: 20px 0;
+}
+
+.result h2 {
+  color: #438bd1;
+  margin: 8px;
+}
+
 button {
-  background: #8875e8;
+  width: 100%;
+  background: #5799dc;
   color: white;
   border: none;
-  border-radius: 12px;
-  padding: 15px;
-  width: 100%;
+  border-radius: 13px;
+  padding: 16px;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
 }
+
+button:hover {
+  background: #4384c7;
+}
+
+button:disabled {
+  background: #b8c9dc;
+  cursor: not-allowed;
+}
+
+.footer {
+  color: #a2adbc;
+  font-size: 11px;
+  margin-top: 22px;
+}
 </style>
 </head>
+
 <body>
 <div class="card">
-  <h2>🎨 나에게 어울리는 캐릭터 찾기!</h2>
-  <p>당신의 취향에 딱 맞는 캐릭터를 추천해 드립니다.</p>
+
+  <div class="logo">SCHALE · BLUE ARCHIVE</div>
+
+  <h1>🎨 나에게 어울리는 학생은?</h1>
+
+  <p class="subtitle">
+    당신이 가장 좋아하는 색상을 선택하면<br>
+    키보토스의 학생을 추천해 드립니다!
+  </p>
+
   <hr>
-  <h3>가장 좋아하는 색상을 선택하세요!</h3>
+
+  <h3>💙 가장 좋아하는 색상은?</h3>
 
   <div class="colors">
-    <div class="color" onclick="choose(this)">
+
+    <div class="color" onclick="choose(this,'핑크','미소노 미카')">
       <div class="circle" style="background:#f4a6c8"></div>핑크
     </div>
-    <div class="color" onclick="choose(this)">
+
+    <div class="color" onclick="choose(this,'파랑','소라사키 히나')">
       <div class="circle" style="background:#5796df"></div>파랑
     </div>
-    <div class="color" onclick="choose(this)">
+
+    <div class="color" onclick="choose(this,'초록','스나오오카미 시로코')">
       <div class="circle" style="background:#63b77a"></div>초록
     </div>
-    <div class="color" onclick="choose(this)">
+
+    <div class="color" onclick="choose(this,'빨강','리쿠하치마 아루')">
       <div class="circle" style="background:#df5555"></div>빨강
     </div>
-    <div class="color" onclick="choose(this)">
+
+    <div class="color" onclick="choose(this,'보라','키리후지 나기사')">
       <div class="circle" style="background:#a17ad7"></div>보라
     </div>
-    <div class="color" onclick="choose(this)">
+
+    <div class="color" onclick="choose(this,'노랑','텐도 아리스')">
       <div class="circle" style="background:#edce58"></div>노랑
     </div>
+
+    <div class="color" onclick="choose(this,'하늘색','이자요이 노노미')">
+      <div class="circle" style="background:#82d4ed"></div>하늘색
+    </div>
+
+    <div class="color" onclick="choose(this,'검정','오니카타 카요코')">
+      <div class="circle" style="background:#343943"></div>검정
+    </div>
+
+    <div class="color" onclick="choose(this,'흰색','유토리 나츠')">
+      <div class="circle" style="background:#ffffff;border:1px solid #ddd"></div>흰색
+    </div>
+
+    <div class="color" onclick="choose(this,'주황','아카시 준코')">
+      <div class="circle" style="background:#f29a50"></div>주황
+    </div>
+
+    <div class="color" onclick="choose(this,'민트','시모에 코하루')">
+      <div class="circle" style="background:#8bd9c5"></div>민트
+    </div>
+
+    <div class="color" onclick="choose(this,'회색','하야세 유우카')">
+      <div class="circle" style="background:#a5adb8"></div>회색
+    </div>
+
   </div>
 
-  <button onclick="go()">내 캐릭터 확인하기 ✨</button>
-  <p style="font-size:12px;color:#999">
-    재미로 즐기는 캐릭터 추천 테스트
+  <div class="result" id="result">
+    <div>✨ 당신에게 어울리는 학생은...</div>
+    <h2 id="student"></h2>
+    <p id="description"></p>
+    <p>당신의 취향을 완벽하게 분석했습니다!</p>
+  </div>
+
+  <button id="recommend" onclick="recommend()" disabled>
+    색상을 먼저 선택해주세요!
+  </button>
+
+  <p class="footer">
+    BLUE ARCHIVE STUDENT PERSONALITY TEST<br>
+    FAN-MADE · FOR ENTERTAINMENT
   </p>
+
 </div>
 
 <script>
-let selected = false;
+let selectedColor = '';
+let selectedStudent = '';
 
-function choose(el) {
-  document.querySelectorAll('.color').forEach(x =>
-    x.classList.remove('selected')
-  );
+function choose(el,color,student) {
+  document.querySelectorAll('.color').forEach(x => {
+    x.classList.remove('selected');
+  });
+
   el.classList.add('selected');
-  selected = true;
+
+  selectedColor = color;
+  selectedStudent = student;
+
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('student').textContent = student;
+  document.getElementById('description').textContent =
+    '선택한 색상: ' + color + ' · 키보토스 추천 학생';
+
+  const button = document.getElementById('recommend');
+  button.disabled = false;
+  button.textContent = '✨ 내 추천 결과 확인하기!';
 }
 
-function go() {
-  if (!selected) {
-    alert('먼저 좋아하는 색상을 선택해주세요!');
-    return;
-  }
+function recommend() {
+  if (!selectedStudent) return;
+
   location.href =
-    'https://www.youtube.com/watch?v=RkcI7ase0H0&t=57s';
+    'https://www.youtube.com/watch?v=gMeL4EG1Cms&t=57s';
 }
 </script>
+
 </body>
 </html>
